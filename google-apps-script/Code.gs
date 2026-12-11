@@ -40,7 +40,7 @@ function doGet() {
   return jsonResponse({
     ok: true,
     service: 'Hilal & Sinan Davetiye — Google Drive Resumable Upload API',
-    configured: DRIVE_FOLDER_ID !== 'BURAYA_DRIVE_KLASOR_ID_YAZIN' && DRIVE_FOLDER_ID.trim().length > 5
+    configured: Boolean(DRIVE_FOLDER_ID && DRIVE_FOLDER_ID.trim().length > 10)
   });
 }
 
@@ -54,10 +54,10 @@ function doGet() {
  */
 function doPost(e) {
   try {
-    if (!DRIVE_FOLDER_ID || DRIVE_FOLDER_ID === 'BURAYA_DRIVE_KLASOR_ID_YAZIN') {
+    if (!DRIVE_FOLDER_ID || DRIVE_FOLDER_ID.trim().length <= 10) {
       return jsonResponse({
         ok: false,
-        error: 'DRIVE_FOLDER_ID henüz yapılandırılmamış. Lütfen Code.gs dosyasını güncelleyin.'
+        error: 'DRIVE_FOLDER_ID geçersiz veya boş. Lütfen Code.gs dosyasını güncelleyin.'
       });
     }
 
