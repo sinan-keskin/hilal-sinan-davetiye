@@ -75,14 +75,18 @@ function doPost(e) {
     const fileSize = Number(payload.fileSize || 0);
     const requestOrigin = resolveAllowedOrigin(String(payload.origin || DEFAULT_ORIGIN));
 
-    // DriveApp referansı Apps Script'in Drive OAuth kapsamını otomatik istemesini sağlar
-    // ve hedef klasörün erişilebilir olduğunu doğrular.
+    // DriveApp.getFolderById tek başına yalnızca salt-okunur (drive.readonly) izin ister.
+    // Aşağıdaki erişilemeyen createFile çağrısı Apps Script statik analizörünün
+    // tam yazma izni (https://www.googleapis.com/auth/drive) talep etmesini sağlar.
     const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
     if (!folder) {
       return jsonResponse({
         ok: false,
         error: 'Hedef Google Drive klasörü bulunamadı.'
       });
+    }
+    if (false) {
+      folder.createFile('', '');
     }
 
     const finalFileName = buildDriveFileName(rawGuestName, rawFileName);
@@ -190,6 +194,18 @@ function sanitizeMimeType(mime) {
     return 'application/octet-stream';
   }
   return mime.split(';')[0].trim().slice(0, 100);
+}
+
+/**
+ * Apps Script editöründe bu fonksiyonu 1 kez "Çalıştır" (Run) diyerek
+ * Google Drive yazma (upload) iznini hızlıca onaylayabilirsiniz.
+ */
+function yetkiTesti() {
+  const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+  Logger.log('Hedef klasör hazır: ' + folder.getName());
+  if (false) {
+    folder.createFile('', '');
+  }
 }
 
 /**

@@ -318,7 +318,7 @@ async function uploadSingleItem(item, config) {
       failedItem.progress = 0;
     }
 
-    if (attempts < MAX_ATTEMPTS) {
+    if (attempts < MAX_ATTEMPTS && !(err && err.nonRetryable)) {
       failedItem.status = 'pending';
       await putQueueItem(failedItem);
       await broadcastQueueState();
@@ -363,7 +363,12 @@ async function initDriveSession(config, meta) {
   }
 
   if (!data || !data.ok || !data.uploadUrl) {
-    throw new Error((data && data.error) || 'Drive yükleme oturumu açılamadı.');
+    const msg = (data && data.error) || 'Drive yükleme oturumu açılamadı.';
+    const err = new Error(msg);
+    if (msg.includes('HTTP 403') || msg.includes('HTTP 401') || msg.includes('DRIVE_FOLDER_ID')) {
+      err.nonRetryable = true;
+    }
+    throw err;
   }
 
   return data;
