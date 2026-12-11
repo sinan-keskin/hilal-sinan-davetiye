@@ -1,0 +1,8 @@
+# Ham video dosyası repoya gönderilmez; yalnızca assets/frames/*.webp kareleri yayınlanır
+video.mp4
+
+# İşletim sistemi ve geçici dosyalar
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
