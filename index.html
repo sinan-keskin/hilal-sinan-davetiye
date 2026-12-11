@@ -724,17 +724,6 @@
       border-color: var(--gold-200);
     }
 
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
-      color: #052110;
-      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.22);
-    }
-
-    .btn-whatsapp:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.34);
-    }
-
     .btn-ghost-sm {
       min-height: 36px;
       padding: 6px 12px;
@@ -803,19 +792,7 @@
       gap: 10px;
     }
 
-    /* ---------------- WhatsApp LCV ---------------- */
-    .rsvp-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 140px;
-      gap: 12px;
-    }
-
+    /* ---------------- Form Alanları ---------------- */
     .field {
       display: flex;
       flex-direction: column;
@@ -1265,10 +1242,6 @@
 
     /* ---------------- Responsive & Reduced Motion ---------------- */
     @media (max-width: 560px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
       .action-row {
         grid-template-columns: 1fr;
       }
@@ -1365,7 +1338,7 @@
     </section>
 
     <!-- =====================================================================
-         NORMAL DİKEY AKIŞ: GERİ SAYIM, KONUM & HARİTA, LCV, ANI ALBÜMÜ
+         NORMAL DİKEY AKIŞ: GERİ SAYIM, KONUM & HARİTA, ANI ALBÜMÜ
          ===================================================================== -->
     <div id="details" class="content-flow">
       <div class="container">
@@ -1467,44 +1440,7 @@
           </div>
         </section>
 
-        <!-- 3. WHATSAPP LCV (KATILIM BİLDİRİMİ) -->
-        <section class="section-card" aria-labelledby="rsvp-heading">
-          <div class="section-header">
-            <span class="section-eyebrow">Lütfen Cevap Veriniz (LCV)</span>
-            <h2 id="rsvp-heading" class="section-title">Katılım Bildirimi</h2>
-            <p class="section-subtitle">Tek dokunuşla WhatsApp üzerinden katılım durumunuzu bize iletebilirsiniz.</p>
-          </div>
-
-          <form id="rsvp-form" class="rsvp-form" novalidate>
-            <div class="form-grid">
-              <div class="field">
-                <label for="rsvp-name">Adınız Soyadınız</label>
-                <input id="rsvp-name" type="text" placeholder="Örn: Ayşe Yılmaz" autocomplete="name" maxlength="60" />
-              </div>
-
-              <div class="field">
-                <label for="rsvp-guests">Kişi Sayısı</label>
-                <select id="rsvp-guests">
-                  <option value="1">1 Kişi</option>
-                  <option value="2" selected>2 Kişi</option>
-                  <option value="3">3 Kişi</option>
-                  <option value="4">4 Kişi</option>
-                  <option value="5+">5+ Kişi</option>
-                </select>
-              </div>
-            </div>
-
-            <button type="submit" id="whatsapp-rsvp-btn" class="btn btn-whatsapp">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.29.4-.24.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.07.12.07.71-.17 1.39Z" />
-              </svg>
-              WhatsApp ile LCV Gönder
-            </button>
-          </form>
-        </section>
-
-        <!-- 4. TOPLU ANI ALBÜMÜ & ARKA PLAN MEDYA YÜKLEYİCİ -->
+        <!-- 3. TOPLU ANI ALBÜMÜ & ARKA PLAN MEDYA YÜKLEYİCİ -->
         <section class="section-card" aria-labelledby="album-heading">
           <div class="section-header">
             <span class="section-eyebrow">Ortak Anı Albümümüz</span>
@@ -1613,16 +1549,13 @@
     /* =========================================================================
        KOLAY DÜZENLENEBİLİR YAPILANDIRMA SABİTLERİ
        ========================================================================= */
-    // 1. WhatsApp LCV telefon numarası (başında + veya boşluk olmadan, 905XXXXXXXXX formatında)
-    const WHATSAPP_NUMBER = '905XXXXXXXXX';
-
-    // 2. Google Apps Script Web App URL'si (google-apps-script/Code.gs dağıtıldıktan sonra buraya yapıştırın)
+    // 1. Google Apps Script Web App URL'si (google-apps-script/Code.gs dağıtıldıktan sonra buraya yapıştırın)
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyfvXAiMW_BwLJctIGykk5H-CyodnymYkeCS2izvr_hAddrpbdHu1y6IPFlMqxdmrBX/exec';
 
-    // 3. FFmpeg tarafından üretilen gerçek WebP kare sayısı (assets/frames/frame_0001..0096.webp)
+    // 2. FFmpeg tarafından üretilen gerçek WebP kare sayısı (assets/frames/frame_0001..0096.webp)
     const TOTAL_FRAMES = 96;
 
-    // 4. Etkinlik tarih/saat ve alan adı bilgileri
+    // 3. Etkinlik tarih/saat ve alan adı bilgileri
     const EVENT_DATE_ISO = '2027-01-24T15:30:00+03:00';
     const FRAMES_BASE_PATH = './assets/frames/frame_';
 
@@ -1934,37 +1867,7 @@
     })();
 
     /* =========================================================================
-       3. WHATSAPP LCV YÖNLENDİRME
-       ========================================================================= */
-    (function initWhatsAppRsvp() {
-      const form = document.getElementById('rsvp-form');
-      const nameInput = document.getElementById('rsvp-name');
-      const guestsSelect = document.getElementById('rsvp-guests');
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const guestName = nameInput.value.trim();
-        const guestCount = guestsSelect.value;
-        const cleanNumber = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
-
-        const intro = guestName
-          ? `Merhaba Hilal & Sinan! Ben ${guestName}.`
-          : 'Merhaba Hilal & Sinan!';
-
-        const message =
-          `${intro} 24 Ocak 2027 Pazar günü saat 15:30'da Başkent Wedding'de gerçekleşecek nişan töreninize ${guestCount} kişi olarak katılacağımızı bildirmek isterim. Mutluluklar dilerim!`;
-
-        const encoded = encodeURIComponent(message);
-        const waUrl = cleanNumber.length >= 10 && !WHATSAPP_NUMBER.includes('X')
-          ? `https://wa.me/${cleanNumber}?text=${encoded}`
-          : `https://wa.me/?text=${encoded}`;
-
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      });
-    })();
-
-    /* =========================================================================
-       4. TOPLU MEDYA SEÇİMİ, INDEXEDDB KUYRUĞU, WAKE LOCK & SERVICE WORKER
+       3. TOPLU MEDYA SEÇİMİ, INDEXEDDB KUYRUĞU, WAKE LOCK & SERVICE WORKER
        ========================================================================= */
     (function initMediaUploader() {
       const DB_NAME = 'HilalSinanAlbumDB';
