@@ -47,8 +47,14 @@ self.addEventListener('message', (event) => {
     case 'RETRY_FAILED':
       event.waitUntil(retryFailedItems().then(() => recoverAndProcessQueue()));
       break;
+    case 'RESET_AND_RETRY_ALL':
+      event.waitUntil(resetAllIncompleteItems().then(() => recoverAndProcessQueue()));
+      break;
     case 'CLEAR_COMPLETED':
       event.waitUntil(clearCompletedItems().then(() => broadcastQueueState()));
+      break;
+    case 'CLEAR_ALL_QUEUE':
+      event.waitUntil(clearAllQueueItems().then(() => broadcastQueueState()));
       break;
     case 'GET_STATUS':
       event.waitUntil(broadcastQueueState());
@@ -138,15 +144,47 @@ async function resetStalledUploadingItems() {
   const now = Date.now();
   let changed = false;
   for (const item of items) {
-    // Eğer önceki bir oturumda yarıda kalmışsa yeniden 'pending' yap
-    if (item.status === 'uploading' && (!item.updatedAt || now - item.updatedAt > 20000)) {
+    // Aktif çalışan kuyruk yokken 'uploading' kalmış tüm öğeler yarım kalmıştır; anında 'pending' yap
+    if (item.status === 'uploading') {
       item.status = 'pending';
+      item.uploadUrl = null;
+      item.uploadedBytes = 0;
+      item.progress = 0;
+      item.error = null;
       item.updatedAt = now;
       await putQueueItem(item);
       changed = true;
     }
   }
   return changed;
+}
+
+async function resetAllIncompleteItems() {
+  const items = await getAllQueueItems();
+  const now = Date.now();
+  for (const item of items) {
+    if (item.status !== 'completed' && item.blob) {
+      item.status = 'pending';
+      item.attempts = 0;
+      item.error = null;
+      item.uploadUrl = null;
+      item.uploadedBytes = 0;
+      item.progress = 0;
+      item.updatedAt = now;
+      await putQueueItem(item);
+    }
+  }
+  await broadcastQueueState();
+}
+
+async function clearAllQueueItems() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_QUEUE, 'readwrite');
+    tx.objectStore(STORE_QUEUE).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
 }
 
 async function retryFailedItems() {

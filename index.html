@@ -1527,10 +1527,9 @@
             <div id="queue-list" class="queue-list"></div>
 
             <div class="queue-actions">
-              <button type="button" id="retry-failed-btn" class="btn-ghost-sm" style="display:none;">Hatalıları Yeniden
-                Dene</button>
-              <button type="button" id="clear-completed-btn" class="btn-ghost-sm" style="display:none;">Tamamlananları
-                Temizle</button>
+              <button type="button" id="retry-failed-btn" class="btn-ghost-sm" style="display:none;">Yeniden Dene</button>
+              <button type="button" id="clear-completed-btn" class="btn-ghost-sm" style="display:none;">Tamamlananları Temizle</button>
+              <button type="button" id="clear-all-btn" class="btn-ghost-sm" style="display:none;">Kuyruğu Temizle</button>
             </div>
           </div>
         </section>
@@ -1897,6 +1896,7 @@
       const queueList = document.getElementById('queue-list');
       const retryFailedBtn = document.getElementById('retry-failed-btn');
       const clearCompletedBtn = document.getElementById('clear-completed-btn');
+      const clearAllBtn = document.getElementById('clear-all-btn');
 
       let stagedFiles = []; // [{ id, file, thumbUrl }]
       let swRegistration = null;
@@ -2219,6 +2219,7 @@
           });
 
           await navigator.serviceWorker.ready;
+          reg.update().catch(() => { });
           return reg;
         } catch (_) {
           return null;
@@ -2282,14 +2283,16 @@
       });
 
       retryFailedBtn.addEventListener('click', async () => {
-        const handedOff = await triggerServiceWorkerMessage('RETRY_FAILED');
+        showAlert('');
+        await saveConfigToDB().catch(() => { });
+        const handedOff = await triggerServiceWorkerMessage('RESET_AND_RETRY_ALL');
         if (!handedOff) {
           const db = await openDB();
           const items = await getAllQueueFromDB();
           const tx = db.transaction(STORE_QUEUE, 'readwrite');
           const store = tx.objectStore(STORE_QUEUE);
           items.forEach((it) => {
-            if (it.status === 'error' && it.blob) {
+            if (it.status !== 'completed' && it.blob) {
               it.status = 'pending';
               it.attempts = 0;
               it.error = null;
@@ -2317,6 +2320,17 @@
             if (it.status === 'completed') store.delete(it.id);
           });
           tx.oncomplete = async () => renderQueue(await getAllQueueFromDB());
+        }
+      });
+
+      clearAllBtn.addEventListener('click', async () => {
+        showAlert('');
+        const handedOff = await triggerServiceWorkerMessage('CLEAR_ALL_QUEUE');
+        if (!handedOff) {
+          const db = await openDB();
+          const tx = db.transaction(STORE_QUEUE, 'readwrite');
+          tx.objectStore(STORE_QUEUE).clear();
+          tx.oncomplete = () => renderQueue([]);
         }
       });
 
@@ -2359,8 +2373,9 @@
           }
         }
 
-        retryFailedBtn.style.display = failed > 0 ? 'inline-flex' : 'none';
+        retryFailedBtn.style.display = (failed > 0 || active > 0) ? 'inline-flex' : 'none';
         clearCompletedBtn.style.display = completed > 0 ? 'inline-flex' : 'none';
+        clearAllBtn.style.display = total > 0 ? 'inline-flex' : 'none';
 
         queueList.innerHTML = '';
         const frag = document.createDocumentFragment();
