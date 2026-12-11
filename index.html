@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f2922" />
+  <meta name="theme-color" content="#1f1629" />
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f2922' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='600' fill='%23f3e5ab'%3EH%26S%3C/text%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f1629' stroke='%23d8b4e2' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='600' fill='%23e9d5ff'%3EH%26S%3C/text%3E%3C/svg%3E" />
   <title>Hilal &amp; Sinan • Nişan Davetiyesi | 24 Ocak 2027</title>
   <meta name="description"
     content="Hilal & Sinan nişan davetiyesi — 24 Ocak 2027 Pazar, saat 15:30, Başkent Wedding, Keçiören / Ankara. Atmaca & Keskin Aileleri." />
@@ -73,24 +73,25 @@
 
   <style>
     :root {
-      --emerald-950: #071612;
-      --emerald-900: #0f2922;
-      --emerald-850: #123128;
-      --emerald-800: #173e33;
-      --emerald-700: #1f5042;
-      --gold-600: #9f7c26;
-      --gold-500: #d4af37;
-      --gold-400: #e5c96b;
-      --gold-200: #f3e5ab;
-      --ivory-100: #faf6ec;
-      --ivory-200: #f2ead8;
-      --ink-emerald: #0e2720;
-      --ink-muted: #395249;
-      --text-light: #f6f1e3;
-      --text-soft: rgba(243, 229, 171, 0.84);
-      --border-gold: rgba(212, 175, 55, 0.34);
-      --border-gold-strong: rgba(212, 175, 55, 0.65);
-      --shadow-luxury: 0 24px 60px rgba(3, 12, 9, 0.55);
+      --plum-950: #150e1d;
+      --plum-900: #1f1629;
+      --plum-850: #2a1e38;
+      --plum-800: #352547;
+      --plum-700: #46325c;
+      --lilac-500: #c8a2c8;
+      --lilac-300: #d8b4e2;
+      --lilac-200: #e9d5ff;
+      --champagne-300: #e2d1c3;
+      --champagne-200: #f3e8df;
+      --ivory-100: #faf7fc;
+      --ivory-200: #efe8f5;
+      --ink-plum: #1f1629;
+      --ink-muted: #5a466b;
+      --text-light: #faf7fc;
+      --text-soft: rgba(233, 213, 255, 0.84);
+      --border-lilac: rgba(216, 180, 226, 0.34);
+      --border-lilac-strong: rgba(226, 209, 195, 0.65);
+      --shadow-luxury: 0 24px 60px rgba(10, 5, 16, 0.58);
       --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --radius-lg: 20px;
@@ -108,7 +109,7 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--emerald-900);
+      background-color: var(--plum-900);
       color: var(--text-light);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
@@ -118,8 +119,8 @@
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08), transparent 45%),
-        var(--emerald-900);
+        radial-gradient(circle at 50% 0%, rgba(216, 180, 226, 0.12), transparent 48%),
+        var(--plum-900);
       min-height: 100dvh;
       line-height: 1.6;
       overflow-x: clip;
@@ -136,7 +137,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--gold-200);
+      outline: 2px solid var(--lilac-200);
       outline-offset: 3px;
     }
 
@@ -145,9 +146,9 @@
        ========================================================================= */
     .envelope-stage {
       position: relative;
-      height: 360vh;
+      height: 420vh;
       width: 100%;
-      background-color: var(--emerald-950);
+      background-color: var(--plum-950);
     }
 
     .envelope-sticky {
@@ -159,7 +160,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--emerald-950);
+      background-color: var(--plum-950);
       isolation: isolate;
     }
 
@@ -172,14 +173,14 @@
       z-index: 1;
     }
 
-    /* Üst/Alt ince kadife vinyet — okunabilirlik için zarif geçiş */
+    /* Üst/Alt ince mürdüm kadife vinyet — okunabilirlik için zarif geçiş */
     .stage-vignette {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        linear-gradient(to bottom, rgba(7, 22, 18, 0.32) 0%, transparent 18%, transparent 76%, rgba(7, 22, 18, 0.72) 100%);
+        linear-gradient(to bottom, rgba(21, 14, 29, 0.34) 0%, transparent 18%, transparent 74%, rgba(21, 14, 29, 0.76) 100%);
     }
 
     /* Kare yükleme ince ilerleme çizgisi (sadece yüklenirken görünür) */
@@ -190,7 +191,7 @@
       right: 0;
       height: 2px;
       z-index: 20;
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(216, 180, 226, 0.16);
       pointer-events: none;
       transition: opacity 0.6s ease;
     }
@@ -202,7 +203,7 @@
     .preload-bar__fill {
       height: 100%;
       width: 4%;
-      background: linear-gradient(90deg, var(--gold-600), var(--gold-200), var(--gold-500));
+      background: linear-gradient(90deg, var(--lilac-500), var(--champagne-300), var(--lilac-200));
       transition: width 0.2s linear;
     }
 
@@ -217,22 +218,22 @@
       will-change: opacity, transform;
     }
 
-    /* Merkez Mühür Hizasındaki Altın Varak "H & S" Monogram Rozeti */
+    /* Merkez Mühür Hizasındaki Lila & Şampanya-Gümüş "H & S" Monogram Rozeti */
     .monogram-badge {
       position: absolute;
-      top: 50%;
+      top: 54%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: clamp(98px, 25vw, 122px);
-      height: clamp(98px, 25vw, 122px);
+      width: clamp(90px, 23vw, 114px);
+      height: clamp(90px, 23vw, 114px);
       border-radius: 50%;
-      border: 1.5px solid rgba(243, 229, 171, 0.82);
+      border: 1.5px solid rgba(226, 209, 195, 0.85);
       background:
-        radial-gradient(circle at 32% 26%, #1c473b 0%, #0f2922 58%, #071612 100%);
+        radial-gradient(circle at 32% 26%, #3c2850 0%, #2a1e38 56%, #181022 100%);
       box-shadow:
-        0 0 0 5px rgba(212, 175, 55, 0.18),
-        0 14px 36px rgba(0, 0, 0, 0.58),
-        inset 0 1px 14px rgba(243, 229, 171, 0.32);
+        0 0 0 5px rgba(216, 180, 226, 0.2),
+        0 14px 36px rgba(12, 6, 19, 0.6),
+        inset 0 1px 14px rgba(233, 213, 255, 0.32);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -248,45 +249,45 @@
       position: absolute;
       inset: 6px;
       border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.48);
+      border: 1px solid rgba(226, 209, 195, 0.48);
       pointer-events: none;
     }
 
     .monogram-badge:hover,
     .monogram-badge:focus-visible {
       transform: translate(-50%, -50%) scale(1.04);
-      border-color: var(--gold-200);
+      border-color: var(--lilac-200);
       box-shadow:
-        0 0 0 9px rgba(212, 175, 55, 0.2),
-        0 18px 42px rgba(0, 0, 0, 0.62),
-        inset 0 1px 16px rgba(243, 229, 171, 0.5);
+        0 0 0 9px rgba(216, 180, 226, 0.24),
+        0 18px 42px rgba(12, 6, 19, 0.68),
+        inset 0 1px 16px rgba(233, 213, 255, 0.48);
     }
 
     .monogram-badge__letters {
       font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 6.2vw, 2.45rem);
+      font-size: clamp(1.75rem, 5.8vw, 2.3rem);
       font-weight: 600;
       letter-spacing: 0.08em;
       line-height: 1;
       padding-left: 0.08em;
-      background: linear-gradient(135deg, #fff6d1 0%, #d4af37 46%, #f5e6ad 72%, #b58d27 100%);
+      background: linear-gradient(135deg, #faf7fc 0%, #e2d1c3 44%, #e9d5ff 74%, #c8a2c8 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 2px 6px rgba(12, 6, 19, 0.55));
     }
 
     .monogram-badge__sub {
       font-family: var(--font-sans);
-      font-size: 0.56rem;
+      font-size: 0.54rem;
       font-weight: 500;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(243, 229, 171, 0.85);
+      color: rgba(233, 213, 255, 0.88);
       margin-top: 2px;
     }
 
-    /* Alt Yönlendirme: "Davetiyeyi açmak için aşağı kaydırın" + ince altın ok */
+    /* Alt Yönlendirme: "Davetiyeyi açmak için aşağı kaydırın" + ince lila-şampanya ok */
     .scroll-cue {
       position: absolute;
       left: 50%;
@@ -298,12 +299,12 @@
       gap: 8px;
       padding: 12px 22px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      background: rgba(8, 25, 20, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
-      color: var(--gold-200);
+      border: 1px solid rgba(226, 209, 195, 0.42);
+      background: rgba(31, 22, 41, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(10, 5, 16, 0.48);
+      color: var(--lilac-200);
       pointer-events: auto;
       white-space: nowrap;
       transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -311,8 +312,8 @@
     }
 
     .scroll-cue:hover {
-      background: rgba(15, 41, 34, 0.88);
-      border-color: var(--gold-200);
+      background: rgba(42, 30, 56, 0.92);
+      border-color: var(--lilac-200);
     }
 
     .scroll-cue__text {
@@ -320,13 +321,13 @@
       font-size: clamp(0.72rem, 2.7vw, 0.82rem);
       font-weight: 500;
       letter-spacing: 0.08em;
-      color: var(--gold-200);
+      color: var(--ivory-100);
     }
 
     .scroll-cue__arrow {
       width: 18px;
       height: 18px;
-      color: var(--gold-500);
+      color: var(--champagne-300);
       display: block;
     }
 
@@ -347,16 +348,16 @@
       0%,
       100% {
         box-shadow:
-          0 0 0 6px rgba(212, 175, 55, 0.14),
-          0 14px 36px rgba(0, 0, 0, 0.55),
-          inset 0 1px 12px rgba(243, 229, 171, 0.35);
+          0 0 0 5px rgba(216, 180, 226, 0.16),
+          0 14px 36px rgba(12, 6, 19, 0.58),
+          inset 0 1px 12px rgba(233, 213, 255, 0.32);
       }
 
       50% {
         box-shadow:
-          0 0 0 11px rgba(212, 175, 55, 0.22),
-          0 16px 40px rgba(0, 0, 0, 0.6),
-          inset 0 1px 16px rgba(243, 229, 171, 0.48);
+          0 0 0 11px rgba(216, 180, 226, 0.26),
+          0 16px 40px rgba(12, 6, 19, 0.64),
+          inset 0 1px 16px rgba(233, 213, 255, 0.48);
       }
     }
 
@@ -382,27 +383,27 @@
       pointer-events: auto;
     }
 
-    /* Video karesindeki fildişi kart dokusuyla bütünleşen zarif davetiye kartı */
+    /* Video karesindeki inci-fildişi pamuk kart dokusuyla bütünleşen zarif davetiye kartı */
     .invitation-card {
       position: relative;
       width: min(88vw, 396px);
       padding: clamp(24px, 5.5vw, 34px) clamp(20px, 5vw, 30px);
       border-radius: 6px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 253, 247, 0.98), rgba(246, 240, 226, 0.95));
-      color: var(--ink-emerald);
+        radial-gradient(circle at 50% 0%, rgba(252, 249, 254, 0.98), rgba(244, 238, 248, 0.95));
+      color: var(--ink-plum);
       text-align: center;
       box-shadow:
-        0 26px 65px rgba(4, 15, 11, 0.52),
-        0 2px 10px rgba(159, 124, 38, 0.16);
-      border: 1px solid rgba(196, 159, 68, 0.55);
+        0 26px 65px rgba(18, 9, 28, 0.52),
+        0 2px 12px rgba(200, 162, 200, 0.22);
+      border: 1px solid rgba(200, 162, 200, 0.6);
     }
 
     .invitation-card::before {
       content: '';
       position: absolute;
       inset: 8px;
-      border: 1px solid rgba(186, 146, 52, 0.62);
+      border: 1px solid rgba(182, 152, 184, 0.65);
       border-radius: 3px;
       pointer-events: none;
     }
@@ -413,7 +414,7 @@
       font-weight: 600;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: #8c6b1f;
+      color: #7c598c;
       margin-bottom: 10px;
     }
 
@@ -422,14 +423,14 @@
       font-size: clamp(2.35rem, 9.5vw, 3.25rem);
       font-weight: 600;
       line-height: 1.06;
-      color: var(--ink-emerald);
+      color: var(--ink-plum);
       letter-spacing: 0.02em;
     }
 
     .invitation-card__amp {
       font-style: italic;
       font-weight: 400;
-      color: #9c7720;
+      color: #8f68a1;
       padding: 0 4px;
     }
 
@@ -440,7 +441,7 @@
       gap: 10px;
       margin: 14px auto;
       width: 72%;
-      color: #b18b2d;
+      color: #a682b5;
     }
 
     .card-divider::before,
@@ -448,7 +449,7 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(177, 139, 45, 0.65), transparent);
+      background: linear-gradient(90deg, transparent, rgba(166, 130, 181, 0.68), transparent);
     }
 
     .invitation-card__quote {
@@ -457,7 +458,7 @@
       font-style: italic;
       font-weight: 500;
       line-height: 1.5;
-      color: #213c34;
+      color: #362547;
       margin-bottom: 16px;
     }
 
@@ -466,8 +467,8 @@
       flex-direction: column;
       gap: 6px;
       padding: 12px 10px;
-      border-top: 1px solid rgba(186, 146, 52, 0.35);
-      border-bottom: 1px solid rgba(186, 146, 52, 0.35);
+      border-top: 1px solid rgba(182, 152, 184, 0.42);
+      border-bottom: 1px solid rgba(182, 152, 184, 0.42);
       margin-bottom: 14px;
     }
 
@@ -477,14 +478,14 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ink-emerald);
+      color: var(--ink-plum);
     }
 
     .invitation-card__venue {
       font-family: var(--font-serif);
       font-size: clamp(1.25rem, 4.4vw, 1.45rem);
       font-weight: 600;
-      color: #826118;
+      color: #6b497c;
       line-height: 1.2;
     }
 
@@ -501,7 +502,7 @@
       font-size: clamp(1.04rem, 3.6vw, 1.15rem);
       font-weight: 600;
       letter-spacing: 0.05em;
-      color: var(--ink-emerald);
+      color: var(--ink-plum);
     }
 
     .continue-pill {
@@ -511,31 +512,32 @@
       gap: 6px;
       padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(8, 25, 20, 0.82);
-      color: var(--gold-200);
+      border: 1px solid rgba(226, 209, 195, 0.48);
+      background: rgba(31, 22, 41, 0.84);
+      color: var(--lilac-200);
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       transition: background-color 0.25s ease, transform 0.25s ease;
     }
 
     .continue-pill:hover {
-      background: rgba(15, 41, 34, 0.96);
+      background: rgba(42, 30, 56, 0.96);
       transform: translateY(1px);
     }
 
     /* =========================================================================
-       4. NORMAL DİKEY AKIŞ BÖLÜMLERİ (ZÜMRÜT & MAT ALTIN)
+       4. NORMAL DİKEY AKIŞ BÖLÜMLERİ (LİLA & ŞAMPANYA-GÜMÜŞ)
        ========================================================================= */
     .content-flow {
       position: relative;
       z-index: 5;
       background:
-        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(212, 175, 55, 0.1), transparent 70%),
-        linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-900) 8%, var(--emerald-900) 100%);
+        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(216, 180, 226, 0.14), transparent 70%),
+        linear-gradient(180deg, var(--plum-950) 0%, var(--plum-900) 8%, var(--plum-900) 100%);
       padding: 56px 18px calc(64px + env(safe-area-inset-bottom));
     }
 
@@ -553,8 +555,10 @@
       border-radius: var(--radius-lg);
       padding: clamp(24px, 5vw, 38px) clamp(18px, 4.5vw, 32px);
       background:
-        linear-gradient(160deg, rgba(23, 62, 51, 0.72) 0%, rgba(11, 31, 26, 0.92) 100%);
-      border: 1px solid var(--border-gold);
+        linear-gradient(160deg, rgba(42, 30, 56, 0.78) 0%, rgba(31, 22, 41, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-lilac);
       box-shadow: var(--shadow-luxury);
       overflow: hidden;
     }
@@ -566,8 +570,8 @@
       left: 16%;
       right: 16%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
-      opacity: 0.75;
+      background: linear-gradient(90deg, transparent, var(--champagne-300), var(--lilac-300), transparent);
+      opacity: 0.78;
     }
 
     .section-header {
@@ -581,7 +585,7 @@
       font-weight: 600;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--gold-400);
+      color: var(--lilac-300);
       margin-bottom: 8px;
     }
 
@@ -615,9 +619,9 @@
       justify-content: center;
       padding: clamp(14px, 3.5vw, 22px) 6px;
       border-radius: var(--radius-md);
-      background: rgba(7, 22, 18, 0.62);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.14);
+      background: rgba(24, 16, 34, 0.68);
+      border: 1px solid rgba(216, 180, 226, 0.3);
+      box-shadow: inset 0 1px 0 rgba(233, 213, 255, 0.16);
     }
 
     .countdown-box__value {
@@ -626,7 +630,7 @@
       font-weight: 600;
       line-height: 1;
       font-variant-numeric: tabular-nums;
-      background: linear-gradient(180deg, #fff6d5 0%, #d4af37 100%);
+      background: linear-gradient(180deg, #faf7fc 0%, #e9d5ff 52%, #e2d1c3 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -638,7 +642,7 @@
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--gold-200);
+      color: var(--champagne-300);
     }
 
     .countdown-arrived {
@@ -646,12 +650,12 @@
       text-align: center;
       padding: 24px 16px;
       border-radius: var(--radius-md);
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--gold-500);
+      background: rgba(216, 180, 226, 0.14);
+      border: 1px solid var(--lilac-300);
       font-family: var(--font-serif);
       font-size: clamp(1.6rem, 6vw, 2.2rem);
       font-weight: 600;
-      color: var(--gold-200);
+      color: var(--lilac-200);
     }
 
     .countdown-footer {
@@ -669,8 +673,8 @@
       gap: 8px;
       padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(7, 22, 18, 0.56);
-      border: 1px solid rgba(212, 175, 55, 0.26);
+      background: rgba(24, 16, 34, 0.62);
+      border: 1px solid rgba(226, 209, 195, 0.3);
       font-size: 0.8rem;
       color: var(--ivory-200);
     }
@@ -697,13 +701,13 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #e7cc70 0%, #d4af37 52%, #b78f24 100%);
-      color: #091d17;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28);
+      background: linear-gradient(135deg, #e9d5ff 0%, #e2d1c3 50%, #c8a2c8 100%);
+      color: #1f1629;
+      box-shadow: 0 10px 26px rgba(200, 162, 200, 0.28);
     }
 
     .btn-gold:hover {
-      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.4);
+      box-shadow: 0 14px 32px rgba(216, 180, 226, 0.42);
       filter: brightness(1.04);
     }
 
@@ -714,14 +718,14 @@
     }
 
     .btn-outline {
-      background: rgba(7, 22, 18, 0.62);
-      border-color: var(--border-gold-strong);
-      color: var(--gold-200);
+      background: rgba(31, 22, 41, 0.68);
+      border-color: var(--border-lilac-strong);
+      color: var(--lilac-200);
     }
 
     .btn-outline:hover {
-      background: rgba(212, 175, 55, 0.14);
-      border-color: var(--gold-200);
+      background: rgba(216, 180, 226, 0.16);
+      border-color: var(--lilac-200);
     }
 
     .btn-ghost-sm {
@@ -729,13 +733,13 @@
       padding: 6px 12px;
       font-size: 0.76rem;
       border-radius: 8px;
-      background: rgba(7, 22, 18, 0.5);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      color: var(--gold-200);
+      background: rgba(31, 22, 41, 0.6);
+      border: 1px solid rgba(226, 209, 195, 0.35);
+      color: var(--lilac-200);
     }
 
     .btn-ghost-sm:hover {
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(216, 180, 226, 0.16);
     }
 
     /* ---------------- Mekan & Gömülü Harita ---------------- */
@@ -743,8 +747,8 @@
       text-align: center;
       padding: 16px;
       border-radius: var(--radius-md);
-      background: rgba(7, 22, 18, 0.52);
-      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(24, 16, 34, 0.58);
+      border: 1px solid rgba(216, 180, 226, 0.26);
       margin-bottom: 18px;
     }
 
@@ -752,7 +756,7 @@
       font-family: var(--font-serif);
       font-size: 1.55rem;
       font-weight: 600;
-      color: var(--gold-200);
+      color: var(--lilac-200);
       margin-bottom: 4px;
     }
 
@@ -768,8 +772,8 @@
       min-height: 240px;
       border-radius: var(--radius-md);
       overflow: hidden;
-      border: 1px solid var(--border-gold);
-      background: var(--emerald-950);
+      border: 1px solid var(--border-lilac-strong);
+      background: var(--plum-950);
       margin-bottom: 18px;
     }
 
@@ -804,7 +808,7 @@
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold-200);
+      color: var(--lilac-200);
     }
 
     .field input,
@@ -813,8 +817,8 @@
       min-height: 46px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(212, 175, 55, 0.34);
-      background: rgba(7, 22, 18, 0.72);
+      border: 1px solid rgba(216, 180, 226, 0.36);
+      background: rgba(24, 16, 34, 0.74);
       color: var(--ivory-100);
       font-family: var(--font-sans);
       font-size: 0.92rem;
@@ -822,19 +826,19 @@
     }
 
     .field input::placeholder {
-      color: rgba(243, 229, 171, 0.45);
+      color: rgba(233, 213, 255, 0.45);
     }
 
     .field input:focus,
     .field select:focus {
       outline: none;
-      border-color: var(--gold-200);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      border-color: var(--lilac-200);
+      box-shadow: 0 0 0 3px rgba(216, 180, 226, 0.2);
     }
 
     .field-hint {
       font-size: 0.76rem;
-      color: rgba(243, 229, 171, 0.72);
+      color: rgba(233, 213, 255, 0.74);
     }
 
     /* ---------------- Anı Albümü & Toplu Medya Yükleyici ---------------- */
@@ -852,9 +856,9 @@
       font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.04em;
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      color: var(--gold-200);
+      background: rgba(216, 180, 226, 0.12);
+      border: 1px solid rgba(226, 209, 195, 0.32);
+      color: var(--lilac-200);
     }
 
     .dropzone {
@@ -866,8 +870,8 @@
       gap: 10px;
       padding: 28px 18px;
       border-radius: var(--radius-md);
-      border: 1.5px dashed rgba(212, 175, 55, 0.52);
-      background: rgba(7, 22, 18, 0.5);
+      border: 1.5px dashed rgba(216, 180, 226, 0.56);
+      background: rgba(24, 16, 34, 0.56);
       text-align: center;
       cursor: pointer;
       transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
@@ -875,8 +879,8 @@
 
     .dropzone:hover,
     .dropzone.is-dragover {
-      border-color: var(--gold-200);
-      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--lilac-200);
+      background: rgba(216, 180, 226, 0.14);
     }
 
     .dropzone__icon {
@@ -885,9 +889,9 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      color: var(--gold-200);
+      background: rgba(216, 180, 226, 0.16);
+      border: 1px solid rgba(226, 209, 195, 0.45);
+      color: var(--champagne-300);
     }
 
     .dropzone__title {
@@ -936,7 +940,7 @@
     .staging-summary {
       font-size: 0.82rem;
       font-weight: 500;
-      color: var(--gold-200);
+      color: var(--lilac-200);
     }
 
     .staged-grid {
@@ -952,8 +956,8 @@
       position: relative;
       border-radius: var(--radius-sm);
       overflow: hidden;
-      background: rgba(7, 22, 18, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(24, 16, 34, 0.88);
+      border: 1px solid rgba(216, 180, 226, 0.3);
       display: flex;
       flex-direction: column;
     }
@@ -963,7 +967,7 @@
       aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
-      background: #081813;
+      background: #181022;
     }
 
     .staged-item__placeholder {
@@ -974,8 +978,8 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      background: linear-gradient(135deg, #0b211b, #14372d);
-      color: var(--gold-200);
+      background: linear-gradient(135deg, #211630, #36254a);
+      color: var(--lilac-200);
       font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -995,7 +999,7 @@
     }
 
     .staged-item__size {
-      color: rgba(243, 229, 171, 0.68);
+      color: rgba(233, 213, 255, 0.68);
       margin-top: 2px;
     }
 
@@ -1006,8 +1010,8 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      border: 1px solid rgba(243, 229, 171, 0.5);
-      background: rgba(7, 22, 18, 0.88);
+      border: 1px solid rgba(233, 213, 255, 0.5);
+      background: rgba(24, 16, 34, 0.88);
       color: var(--ivory-100);
       font-size: 0.78rem;
       line-height: 1;
@@ -1027,8 +1031,8 @@
       margin-top: 20px;
       padding: 16px;
       border-radius: var(--radius-md);
-      background: rgba(7, 22, 18, 0.68);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(24, 16, 34, 0.72);
+      border: 1px solid rgba(216, 180, 226, 0.32);
       display: none;
       flex-direction: column;
       gap: 12px;
@@ -1049,7 +1053,7 @@
     .queue-panel__title {
       font-size: 0.86rem;
       font-weight: 600;
-      color: var(--gold-200);
+      color: var(--lilac-200);
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -1060,9 +1064,9 @@
       align-items: center;
       gap: 6px;
       font-size: 0.72rem;
-      color: #a9e6c4;
-      background: rgba(37, 211, 102, 0.1);
-      border: 1px solid rgba(37, 211, 102, 0.3);
+      color: var(--lilac-200);
+      background: rgba(216, 180, 226, 0.14);
+      border: 1px solid rgba(216, 180, 226, 0.36);
       padding: 5px 10px;
       border-radius: 999px;
     }
@@ -1071,7 +1075,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #3be280;
+      background: var(--lilac-300);
       animation: pulseDot 1.6s ease-in-out infinite;
     }
 
@@ -1093,7 +1097,7 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: rgba(212, 175, 55, 0.16);
+      background: rgba(216, 180, 226, 0.18);
       overflow: hidden;
     }
 
@@ -1101,7 +1105,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-600), var(--gold-500), var(--gold-200));
+      background: linear-gradient(90deg, var(--lilac-500), var(--champagne-300), var(--lilac-200));
       transition: width 0.3s ease;
     }
 
@@ -1120,8 +1124,8 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: rgba(15, 41, 34, 0.62);
-      border: 1px solid rgba(212, 175, 55, 0.16);
+      background: rgba(42, 30, 56, 0.68);
+      border: 1px solid rgba(216, 180, 226, 0.2);
       font-size: 0.78rem;
     }
 
@@ -1140,7 +1144,7 @@
 
     .queue-row__sub {
       font-size: 0.7rem;
-      color: rgba(243, 229, 171, 0.68);
+      color: rgba(233, 213, 255, 0.7);
       margin-top: 2px;
     }
 
@@ -1153,22 +1157,22 @@
     }
 
     .queue-status--pending {
-      background: rgba(212, 175, 55, 0.15);
-      color: var(--gold-200);
+      background: rgba(216, 180, 226, 0.18);
+      color: var(--lilac-200);
     }
 
     .queue-status--uploading {
-      background: rgba(56, 189, 248, 0.16);
-      color: #bae6fd;
+      background: rgba(226, 209, 195, 0.2);
+      color: var(--champagne-200);
     }
 
     .queue-status--completed {
-      background: rgba(34, 197, 94, 0.16);
-      color: #bbf7d0;
+      background: rgba(167, 243, 208, 0.16);
+      color: #a7f3d0;
     }
 
     .queue-status--error {
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(248, 113, 113, 0.18);
       color: #fecaca;
     }
 
@@ -1185,14 +1189,14 @@
     }
 
     .status-alert--warn {
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--gold-200);
+      background: rgba(216, 180, 226, 0.14);
+      border: 1px solid rgba(226, 209, 195, 0.48);
+      color: var(--lilac-200);
     }
 
     .status-alert--success {
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.4);
+      background: rgba(167, 243, 208, 0.14);
+      border: 1px solid rgba(167, 243, 208, 0.42);
       color: #bbf7d0;
     }
 
@@ -1215,14 +1219,14 @@
       height: 58px;
       margin: 0 auto 12px;
       border-radius: 50%;
-      border: 1px solid var(--border-gold-strong);
+      border: 1px solid var(--border-lilac-strong);
       display: grid;
       place-items: center;
       font-family: var(--font-serif);
       font-size: 1.35rem;
       font-weight: 600;
-      color: var(--gold-200);
-      background: rgba(7, 22, 18, 0.65);
+      color: var(--lilac-200);
+      background: rgba(42, 30, 56, 0.72);
     }
 
     .footer-names {
@@ -1236,7 +1240,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--gold-400);
+      color: var(--lilac-300);
       margin-top: 4px;
     }
 
@@ -1276,7 +1280,7 @@
           <div id="preload-bar-fill" class="preload-bar__fill"></div>
         </div>
 
-        <canvas id="envelope-canvas" aria-label="Açılan zümrüt yeşili nişan zarfı animasyonu"></canvas>
+        <canvas id="envelope-canvas" aria-label="Açılan lila nişan zarfı animasyonu"></canvas>
         <div class="stage-vignette" aria-hidden="true"></div>
 
         <!-- Kapalı Zarf Karşılama Katmanı (Scroll: %0 -> %15) -->
@@ -1377,7 +1381,7 @@
 
           <div class="countdown-footer">
             <span class="event-badge">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.8"
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d8b4e2" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
@@ -1551,8 +1555,8 @@
     // 1. Google Apps Script Web App URL'si (google-apps-script/Code.gs dağıtıldıktan sonra buraya yapıştırın)
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFRmRxBW6r1ZAp7F8k1YZiMEdxLTfhh_uw3R8eLHqh4JC_eFPhDS7nlfarfyaYgyMi/exec';
 
-    // 2. FFmpeg tarafından üretilen gerçek WebP kare sayısı (assets/frames/frame_0001..0096.webp)
-    const TOTAL_FRAMES = 96;
+    // 2. FFmpeg tarafından üretilen gerçek WebP kare sayısı (assets/frames/frame_0001..0192.webp)
+    const TOTAL_FRAMES = 192;
 
     // 3. Etkinlik tarih/saat ve alan adı bilgileri
     const EVENT_DATE_ISO = '2027-01-24T15:30:00+03:00';
@@ -1619,7 +1623,7 @@
         const canvasAspect = cw / ch;
         const imgAspect = iw / ih;
 
-        ctx.fillStyle = '#071612';
+        ctx.fillStyle = '#150e1d';
         ctx.fillRect(0, 0, cw, ch);
 
         if (canvasAspect <= imgAspect * 1.18) {
@@ -1648,14 +1652,14 @@
 
           // Kenar yumuşatma vinyeti
           const edgeGrad = ctx.createLinearGradient(fgX - 18, 0, fgX + 34, 0);
-          edgeGrad.addColorStop(0, 'rgba(7, 22, 18, 0.7)');
-          edgeGrad.addColorStop(1, 'rgba(7, 22, 18, 0)');
+          edgeGrad.addColorStop(0, 'rgba(21, 14, 29, 0.72)');
+          edgeGrad.addColorStop(1, 'rgba(21, 14, 29, 0)');
           ctx.fillStyle = edgeGrad;
           ctx.fillRect(fgX - 18, 0, 52, ch);
 
           const edgeGradR = ctx.createLinearGradient(fgX + fgW + 18, 0, fgX + fgW - 34, 0);
-          edgeGradR.addColorStop(0, 'rgba(7, 22, 18, 0.7)');
-          edgeGradR.addColorStop(1, 'rgba(7, 22, 18, 0)');
+          edgeGradR.addColorStop(0, 'rgba(21, 14, 29, 0.72)');
+          edgeGradR.addColorStop(1, 'rgba(21, 14, 29, 0)');
           ctx.fillStyle = edgeGradR;
           ctx.fillRect(fgX + fgW - 34, 0, 52, ch);
         }
